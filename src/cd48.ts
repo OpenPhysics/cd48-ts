@@ -97,10 +97,7 @@ export interface CD48Options {
  * Connection state for the CD48 device
  */
 export type ConnectionState =
-  | 'disconnected'
-  | 'connecting'
-  | 'connected'
-  | 'reconnecting';
+  'disconnected' | 'connecting' | 'connected' | 'reconnecting';
 
 /**
  * Connection state change event data
