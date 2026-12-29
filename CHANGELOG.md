@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- CI: lint, type-check, test, and build now run as one `verify` job on Node 24 (see `.github/BRANCH_PROTECTION.md`)
+- CI: lint, type-check, test, and build now run as one `verify` job on Node 26 (see `.github/BRANCH_PROTECTION.md`)
 - Reusable `dependency-review` and `codeql` workflows now come from `OpenPhysics/relay`
 
 ## [2.0.0] - 2025-01-18
@@ -139,7 +139,4 @@ const v: Voltage = createVoltage(2.5); // Throws if invalid
 - MIT License
 - README.md with comprehensive documentation
 
-[Unreleased]: https://github.com/OpenPhysics/tscd48-tmp/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/OpenPhysics/tscd48-tmp/compare/v1.0.0...v2.0.0
-[1.0.0]: https://github.com/OpenPhysics/tscd48-tmp/compare/v0.1.0...v1.0.0
-[0.1.0]: https://github.com/OpenPhysics/tscd48-tmp/releases/tag/v0.1.0
+[Unreleased]: https://github.com/OpenPhysics/tscd48-tmp/commits/main

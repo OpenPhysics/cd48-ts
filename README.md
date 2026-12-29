@@ -2,7 +2,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/OpenPhysics/tscd48-tmp/workflows/CI/badge.svg)](https://github.com/OpenPhysics/tscd48-tmp/actions)
-[![codecov](https://codecov.io/gh/OpenPhysics/tscd48/branch/main/graph/badge.svg)](https://codecov.io/gh/OpenPhysics/tscd48)
 [![npm version](https://img.shields.io/npm/v/tscd48.svg)](https://www.npmjs.com/package/tscd48)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6.svg)](https://www.typescriptlang.org/)
 [![Chrome](https://img.shields.io/badge/Chrome-89+-green.svg)](https://www.google.com/chrome/)
@@ -16,7 +15,7 @@ A comprehensive browser-based TypeScript library and web interface for controlli
 ## 🌟 Highlights
 
 - **Zero installation** - Works directly in modern browsers
-- **Native TypeScript** - Written in TypeScript with strict type checking, zero `any` types
+- **Native TypeScript** - Written in TypeScript with strict type checking, zero `any` types in the library source
 - **11 interactive examples** - From simple monitoring to advanced analysis
 - **Live code playground** - Test and experiment with the API in real-time
 - **Advanced analytics** - Statistical analysis, histograms, time-series tools
@@ -69,11 +68,21 @@ console.log(counts.counts); // number[]
 
 **JavaScript / CommonJS:**
 
+Load the package from CommonJS code with a dynamic `import()`. In Node.js, `require('tscd48')` returns an empty module, so it cannot be used.
+
 ```javascript
-const CD48 = require('tscd48');
-const cd48 = new CD48();
-await cd48.connect();
+async function main() {
+  const { CD48, Statistics } = await import('tscd48');
+
+  const cd48 = new CD48();
+  console.log('Web Serial available:', CD48.isSupported());
+  console.log('Mean:', Statistics.mean([10, 12, 11]));
+}
+
+main().catch(console.error);
 ```
+
+Connecting to a device with `cd48.connect()` requires the Web Serial API, which plain Node.js does not provide.
 
 ### Option 2: CDN - UMD Bundle
 
@@ -108,7 +117,7 @@ Clone the repository and run `npm install && npm run build`; the bundles are wri
 - **Real-time monitoring** - Live count display with rate calculation
 - **Full device control** - Trigger levels, impedance, DAC output
 - **High-level measurements** - Rate and coincidence measurement with accidental correction
-- **Native TypeScript** - Written in TypeScript with strict mode, zero `any` types
+- **Native TypeScript** - Written in TypeScript with strict mode, zero `any` types in the library source
 - **Full type inference** - Comprehensive types for all APIs
 - **Comprehensive testing** - Unit, integration, E2E, and visual regression suites
 
@@ -136,7 +145,7 @@ Clone the repository and run `npm install && npm run build`; the bundles are wri
 
 ### Example Applications (11 Total)
 
-Browse all examples at **[/examples/](/examples/)**
+Browse all examples at **[https://openphysics.github.io/tscd48-tmp/examples/](https://openphysics.github.io/tscd48-tmp/examples/)**
 
 #### Basic Examples
 
@@ -283,8 +292,9 @@ const result = await cd48.measureCoincidenceRate({
   coincidenceChannel: 4,
   coincidenceWindow: 25e-9,
 });
-// Returns: { singlesA, singlesB, coincidences, rateA, rateB,
-//            coincidenceRate, accidentalRate, trueCoincidenceRate }
+// Returns: { singlesA, singlesB, coincidences, duration, rateA, rateB,
+//            coincidenceRate, accidentalRate, trueCoincidenceRate,
+//            uncertainty }
 ```
 
 ### Analysis API
@@ -388,7 +398,8 @@ The project includes unit, integration, E2E, and visual regression tests, all wr
 
 ```bash
 # Unit tests
-npm test                    # Run unit tests
+npm test                    # Run unit and integration tests (watch mode locally)
+npm test -- --run           # Run them once and exit
 npm run test:coverage       # With coverage
 npm run test:ui             # Vitest UI
 npm run typecheck           # TypeScript type checking
@@ -418,8 +429,8 @@ npm run test:all            # Run everything
 - E2E tests for all 11 example pages
 - Visual regression and accessibility testing
 - Error scenario testing
-- Cross-browser (Chromium, WebKit, Firefox)
-- Strict TypeScript checking with zero `any` types
+- E2E tests run in Chromium
+- Strict TypeScript checking with zero `any` types in the library source (`src/`)
 
 See [tests/README.md](tests/README.md) for detailed testing documentation.
 
@@ -429,7 +440,7 @@ See [tests/README.md](tests/README.md) for detailed testing documentation.
 
 ```bash
 git clone https://github.com/OpenPhysics/tscd48-tmp.git
-cd tscd48
+cd tscd48-tmp
 npm install
 ```
 
@@ -446,7 +457,6 @@ The dev server runs on Vite's default port (`http://localhost:5173`; browse to `
 
 ```bash
 npm run build        # Build all bundles (ESM, UMD, minified)
-npm run docs         # Generate TypeDoc API documentation (docs/api/)
 ```
 
 ### Code Quality
@@ -470,7 +480,7 @@ npm run commit       # Interactive commit (guided)
 ### Project Structure
 
 ```
-tscd48/
+tscd48-tmp/
 ├── src/                     # TypeScript source files
 │   ├── cd48.ts                 # Main library
 │   ├── analysis.ts             # Statistical analysis tools
@@ -495,7 +505,7 @@ tscd48/
 │   ├── code-playground.html    # Live code editor
 │   ├── statistical-analysis.html
 │   ├── calibration-wizard.html
-│   └── ... (7 more)
+│   └── ...                     # The remaining examples
 │
 ├── tests/                   # Comprehensive test suite (TypeScript)
 │   ├── unit/                   # Unit tests
@@ -505,17 +515,16 @@ tscd48/
 │   └── mocks/                  # Mock implementations
 │
 ├── tsconfig.json            # TypeScript configuration
-├── vite.config.build.ts     # Build configuration
+├── vite.config.build.ts     # Build configuration (unminified)
+├── vite.config.min.ts       # Build configuration (minified)
 ├── vitest.config.ts         # Test configuration
 │
-├── .github/workflows/       # CI/CD pipelines
-│   ├── ci.yml                  # Continuous integration
-│   ├── deploy.yml              # GitHub Pages deployment
-│   ├── prerelease.yml          # Pre-release builds
-│   ├── release.yml             # Automated releases
-│   └── changelog.yml           # Changelog generation
-│
-└── docs/                    # Generated documentation
+└── .github/workflows/       # CI/CD pipelines
+    ├── ci.yml                  # Continuous integration
+    ├── deploy.yml              # GitHub Pages deployment
+    ├── prerelease.yml          # Pre-release builds
+    ├── release.yml             # Automated releases
+    └── changelog.yml           # Changelog generation
 ```
 
 ## 📖 Documentation
@@ -527,7 +536,6 @@ tscd48/
 - **[ACCESSIBILITY.md](ACCESSIBILITY.md)** - Accessibility features
 - **[tests/README.md](tests/README.md)** - Testing documentation
 - **[.github/BRANCH_PROTECTION.md](.github/BRANCH_PROTECTION.md)** - Recommended branch protection and required CI checks
-- **[API Docs](docs/api/)** - Auto-generated TypeDoc (generated by `npm run docs`)
 
 ## 🌐 Browser Compatibility
 
@@ -546,6 +554,7 @@ The Web Serial API requires Chrome, Edge, or Opera. Firefox and Safari do not su
 - **Browser**: Chrome 89+, Edge 89+, or Opera 76+
 - **CD48 Device**: Connected via USB
 - **HTTPS or localhost**: Required for Web Serial API
+- **Node.js and npm** (for installing from npm, development, and building): Node.js 26+ and npm 10.0.0+
 
 ## 💡 Troubleshooting
 

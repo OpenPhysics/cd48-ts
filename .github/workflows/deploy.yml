@@ -111,7 +111,7 @@ jobs:
             <div class="card">
               <h2>Resources</h2>
               <ul>
-                <li><a href="api/">API Documentation</a></li>
+                <li><a href="https://github.com/OpenPhysics/tscd48-tmp#-api-reference">API Reference</a></li>
                 <li><a href="../TROUBLESHOOTING.md">Troubleshooting Guide</a></li>
                 <li><a href="../">Main Application</a></li>
                 <li><a href="../examples/">Examples</a></li>

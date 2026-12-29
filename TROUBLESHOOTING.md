@@ -106,7 +106,7 @@ setInterval(async () => {
 1. Use a supported browser:
    - Chrome 89+
    - Edge 89+
-   - Opera 75+
+   - Opera 76+
    - (Not supported: Firefox, Safari)
 2. Verify you're using HTTPS or localhost (required for Web Serial API)
 3. Check browser compatibility:
@@ -237,9 +237,9 @@ window.addEventListener('load', async () => {
 ## Additional Resources
 
 - [Web Serial API Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
-- [CD48 Hardware Manual](https://github.com/OpenPhysics/tscd48-tmp)
+- [CD48 Hardware Manual](https://www.reddogphysics.com/products/cd48/CD48_manual.pdf)
 - [Error Handling Guide](./ERROR_HANDLING.md)
-- [API Documentation](./docs/api)
+- [API Reference](https://github.com/OpenPhysics/tscd48-tmp#-api-reference)
 
 ## Getting Help
 
@@ -250,6 +250,7 @@ If you're still experiencing issues:
 3. Enable debug logging to gather more information:
    ```javascript
    // Add detailed logging
+   const originalSendCommand = cd48.sendCommand;
    cd48.sendCommand = async function (command) {
      console.log('Sending:', command);
      const response = await originalSendCommand.call(this, command);

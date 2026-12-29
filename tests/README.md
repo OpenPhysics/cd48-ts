@@ -15,8 +15,12 @@
 - `tests/mocks/web-serial.ts` mocks the Web Serial API.
 - `tests/mock-cd48.ts` exports `MockCD48`, a hardware-free device with auto-incrementing counts, configurable command delay, and helpers such as `setCounts`, `failNextCommand` and `setDisconnectAfter`.
 
-## Visual baselines
-Screenshots are compared against stored baselines. After an intentional UI change, regenerate them with `npm run test:e2e:update-snapshots` and review the diff before committing.
+## Visual checks
+`visual-regression.spec.ts` checks that key content renders, then takes full-page screenshots in Chromium with animations disabled and compares them using Playwright's `toHaveScreenshot` (allowing up to 2% of pixels to differ). It covers the examples index at desktop and mobile widths, the code playground with a template loaded, and the calibration wizard.
+
+The spec is opt-in. `playwright.config.js` excludes it from `npm run test:e2e`, and CI does not run it.
+
+The repository stores no baseline images, so create your own local baselines first with `npm run test:e2e:update-snapshots`. Playwright writes them to `tests/e2e/visual-regression.spec.ts-snapshots/`. After that, `npm run test:e2e:visual` compares new screenshots against them. If a baseline is missing, that run writes one and reports the test as failed. Run `npm run test:e2e:update-snapshots` again after an intentional UI change. Rendering varies between hosts, so compare against baselines made on the same machine.
 
 ## Fuzzing
 See `tests/e2e/FUZZING_README.md`.
