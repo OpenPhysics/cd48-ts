@@ -17,7 +17,7 @@ if (typeof CD48 === 'object' && CD48.default) {
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: resolve(import.meta.dirname, 'src/index.ts'),
       name: 'CD48',
       formats: ['es', 'umd'],
       fileName: (format) => {
