@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-31
+
+First release on npm, published as `@openphysics/cd48`. Version 2.0.0 was never published. The repository moved to `OpenPhysics/cd48-ts`.
+
 ### Fixed
 
 - Connection cleanup, a read race, and a calibration plateau-detection bug
@@ -14,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Package name is now `@openphysics/cd48`. Import it with `import CD48 from '@openphysics/cd48'`
+- `require('@openphysics/cd48')` now loads the ES module build (Node.js 22.12+), instead of returning an empty module
+- `@types/w3c-web-serial` is now a dependency, so the published types for `SerialPort` resolve in consumer projects
+- Releases, including alpha, beta and rc pre-releases, now publish from one `release.yml` workflow with npm trusted publishing (no stored npm token)
 - CI: lint, type-check, test, and build now run as one `verify` job on Node 26 (see `.github/BRANCH_PROTECTION.md`)
 - Reusable `dependency-review` and `codeql` workflows now come from `OpenPhysics/relay`
 
@@ -139,4 +147,5 @@ const v: Voltage = createVoltage(2.5); // Throws if invalid
 - MIT License
 - README.md with comprehensive documentation
 
-[Unreleased]: https://github.com/OpenPhysics/cd48-ts/commits/main
+[Unreleased]: https://github.com/OpenPhysics/cd48-ts/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/OpenPhysics/cd48-ts/releases/tag/v2.1.0

@@ -28,7 +28,7 @@
   "titleLink": "https://github.com/OpenPhysics/cd48-ts",
   "navigationLinks": {
     "GitHub": "https://github.com/OpenPhysics/cd48-ts",
-    "NPM": "https://www.npmjs.com/package/tscd48"
+    "NPM": "https://www.npmjs.com/package/@openphysics/cd48"
   },
   "sidebarLinks": {
     "Troubleshooting": "https://github.com/OpenPhysics/cd48-ts/blob/main/TROUBLESHOOTING.md"

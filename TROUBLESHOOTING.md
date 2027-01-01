@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-This guide helps you diagnose and resolve common issues when using the tscd48 library with the CD48 Coincidence Counter.
+This guide helps you diagnose and resolve common issues when using the @openphysics/cd48 library with the CD48 Coincidence Counter.
 
 ## Table of Contents
 

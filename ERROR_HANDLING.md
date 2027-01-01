@@ -33,7 +33,7 @@ import {
   DeviceSelectionCancelledError,
   NotConnectedError,
   ValidationError,
-} from 'tscd48';
+} from '@openphysics/cd48';
 
 const cd48 = new CD48();
 

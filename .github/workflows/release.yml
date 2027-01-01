@@ -5,9 +5,10 @@ on:
     tags:
       - 'v*'
 
+# One workflow handles stable tags (v2.1.0) and pre-release tags
+# (v2.2.0-beta.1). npm trusted publishing is configured for this file only.
 permissions:
-  contents: write
-  packages: write
+  contents: read
 
 jobs:
   validate:
@@ -74,6 +75,10 @@ jobs:
         run: npm run build
 
       - name: Generate documentation
+        # typedoc does not support TypeScript 7 yet (see deploy.yml). Ship the
+        # release without docs/api rather than failing it; the bundle step
+        # below copies docs/api only when it exists.
+        continue-on-error: true
         run: npm run docs
 
       - name: Create release bundle
@@ -106,10 +111,10 @@ jobs:
           cd release
 
           # Create zip archive
-          zip -r ../tscd48-${GITHUB_REF#refs/tags/v}.zip .
+          zip -r ../cd48-ts-${GITHUB_REF#refs/tags/v}.zip .
 
           # Create tarball
-          tar -czf ../tscd48-${GITHUB_REF#refs/tags/v}.tar.gz .
+          tar -czf ../cd48-ts-${GITHUB_REF#refs/tags/v}.tar.gz .
 
           cd ..
           ls -lh *.zip *.tar.gz
@@ -128,6 +133,8 @@ jobs:
     name: Create GitHub Release
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout code
@@ -175,8 +182,8 @@ jobs:
           draft: false
           prerelease: ${{ contains(steps.get_version.outputs.VERSION, '-') }}
           files: |
-            tscd48-${{ steps.get_version.outputs.VERSION }}.zip
-            tscd48-${{ steps.get_version.outputs.VERSION }}.tar.gz
+            cd48-ts-${{ steps.get_version.outputs.VERSION }}.zip
+            cd48-ts-${{ steps.get_version.outputs.VERSION }}.tar.gz
           token: ${{ secrets.GITHUB_TOKEN }}
           generate_release_notes: true
 
@@ -184,7 +191,9 @@ jobs:
     name: Publish to npm
     needs: release
     runs-on: ubuntu-latest
-    if: "!contains(github.ref, '-')"
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC); no NPM_TOKEN secret
 
     steps:
       - name: Checkout code
@@ -200,19 +209,48 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Publish to npm
-        run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Publish summary
+      - name: Choose npm dist-tag
+        id: meta
         run: |
           VERSION=${GITHUB_REF#refs/tags/v}
-          echo "## Package Published! 📦" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Successfully published tscd48@$VERSION to npm" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Install with:" >> $GITHUB_STEP_SUMMARY
-          echo "\`\`\`bash" >> $GITHUB_STEP_SUMMARY
-          echo "npm install tscd48@$VERSION" >> $GITHUB_STEP_SUMMARY
-          echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+          NAME=$(node -p "require('./package.json').name")
+          case "$VERSION" in
+            *-alpha*) TAG=alpha ;;
+            *-beta*)  TAG=beta ;;
+            *-rc*)    TAG=next ;;
+            *-*)      TAG=next ;;
+            *)        TAG=latest ;;
+          esac
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          # The first version is published by hand (npm needs the package to
+          # exist before a trusted publisher can be attached), so skip a
+          # version that is already on the registry instead of failing.
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to npm
+        if: steps.meta.outputs.published == 'false'
+        # prepublishOnly builds, checks formatting and runs the tests.
+        run: npm publish --provenance --access public --tag ${{ steps.meta.outputs.tag }}
+
+      - name: Publish summary
+        env:
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          PUBLISHED: ${{ steps.meta.outputs.published }}
+        run: |
+          if [ "$PUBLISHED" = "true" ]; then
+            echo "## $NAME@$VERSION was already on npm; publish skipped" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## Published $NAME@$VERSION (dist-tag \`$TAG\`) 📦" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`\`\`bash" >> "$GITHUB_STEP_SUMMARY"
+          echo "npm install $NAME@$VERSION" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`\`\`" >> "$GITHUB_STEP_SUMMARY"

@@ -1,8 +1,8 @@
-# tscd48 - TypeScript Interface for CD48 Coincidence Counter
+# @openphysics/cd48 - TypeScript Interface for CD48 Coincidence Counter
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/OpenPhysics/cd48-ts/workflows/CI/badge.svg)](https://github.com/OpenPhysics/cd48-ts/actions)
-[![npm version](https://img.shields.io/npm/v/tscd48.svg)](https://www.npmjs.com/package/tscd48)
+[![npm version](https://img.shields.io/npm/v/@openphysics/cd48.svg)](https://www.npmjs.com/package/@openphysics/cd48)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6.svg)](https://www.typescriptlang.org/)
 [![Chrome](https://img.shields.io/badge/Chrome-89+-green.svg)](https://www.google.com/chrome/)
 [![Edge](https://img.shields.io/badge/Edge-89+-blue.svg)](https://www.microsoft.com/edge)
@@ -37,7 +37,7 @@ Open the link above in Chrome or Edge, connect your CD48 via USB, and click "Con
 Install from npm for use in your projects:
 
 ```bash
-npm install tscd48
+npm install @openphysics/cd48
 ```
 
 **TypeScript / ES Modules:**
@@ -51,7 +51,7 @@ import CD48, {
   TimeSeries,
   CalibrationWizard,
   type CalibrationProfile,
-} from 'tscd48';
+} from '@openphysics/cd48';
 
 const options: CD48Options = {
   baudRate: 115200,
@@ -68,11 +68,17 @@ console.log(counts.counts); // number[]
 
 **JavaScript / CommonJS:**
 
-Load the package from CommonJS code with a dynamic `import()`. In Node.js, `require('tscd48')` returns an empty module, so it cannot be used.
+In CommonJS code, `require()` works in Node.js 22.12 and later, which can load ES modules directly:
+
+```javascript
+const { CD48, Statistics } = require('@openphysics/cd48');
+```
+
+On older Node.js versions, use a dynamic `import()` instead:
 
 ```javascript
 async function main() {
-  const { CD48, Statistics } = await import('tscd48');
+  const { CD48, Statistics } = await import('@openphysics/cd48');
 
   const cd48 = new CD48();
   console.log('Web Serial available:', CD48.isSupported());
@@ -90,7 +96,7 @@ Use via unpkg CDN for quick prototyping:
 
 ```html
 <!-- Minified UMD bundle -->
-<script src="https://unpkg.com/tscd48@latest/dist/cd48.umd.min.js"></script>
+<script src="https://unpkg.com/@openphysics/cd48@latest/dist/cd48.umd.min.js"></script>
 <script>
   const cd48 = new CD48();
 </script>
@@ -100,7 +106,7 @@ Use via unpkg CDN for quick prototyping:
 
 ```html
 <script type="module">
-  import CD48 from 'https://unpkg.com/tscd48@latest/dist/cd48.esm.min.js';
+  import CD48 from 'https://unpkg.com/@openphysics/cd48@latest/dist/cd48.esm.min.js';
   const cd48 = new CD48();
 </script>
 ```
@@ -203,7 +209,7 @@ await cd48.disconnect();
 ### Statistical Analysis Example
 
 ```javascript
-import CD48, { Statistics, Histogram } from 'tscd48';
+import CD48, { Statistics, Histogram } from '@openphysics/cd48';
 
 const cd48 = new CD48();
 await cd48.connect();
@@ -228,7 +234,7 @@ console.log('Histogram:', hist);
 ### Calibration Example
 
 ```javascript
-import CD48, { CalibrationWizard } from 'tscd48';
+import CD48, { CalibrationWizard } from '@openphysics/cd48';
 
 const cd48 = new CD48();
 await cd48.connect();
@@ -302,7 +308,7 @@ const result = await cd48.measureCoincidenceRate({
 #### Statistics
 
 ```javascript
-import { Statistics } from 'tscd48';
+import { Statistics } from '@openphysics/cd48';
 
 Statistics.mean(data);
 Statistics.median(data);
@@ -316,7 +322,7 @@ Statistics.summary(data); // All stats at once
 #### Histogram
 
 ```javascript
-import { Histogram } from 'tscd48';
+import { Histogram } from '@openphysics/cd48';
 
 Histogram.create(data, { bins: 10 });
 Histogram.autobin(data); // Sturges' rule
@@ -327,7 +333,7 @@ Histogram.cumulative(data); // Cumulative histogram
 #### Time-Series
 
 ```javascript
-import { TimeSeries } from 'tscd48';
+import { TimeSeries } from '@openphysics/cd48';
 
 TimeSeries.movingAverage(data, window);
 TimeSeries.exponentialMovingAverage(data, alpha);
@@ -343,7 +349,7 @@ import {
   CalibrationStorage,
   VoltageCalibration,
   CalibrationWizard,
-} from 'tscd48';
+} from '@openphysics/cd48';
 
 // Create profile
 const profile = new CalibrationProfile({ name: 'My Profile' });
@@ -522,7 +528,6 @@ cd48-ts/
 └── .github/workflows/       # CI/CD pipelines
     ├── ci.yml                  # Continuous integration
     ├── deploy.yml              # GitHub Pages deployment
-    ├── prerelease.yml          # Pre-release builds
     ├── release.yml             # Automated releases
     └── changelog.yml           # Changelog generation
 ```

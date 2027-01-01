@@ -1,6 +1,6 @@
 {
-  "name": "tscd48",
-  "version": "2.0.0",
+  "name": "@openphysics/cd48",
+  "version": "2.1.0",
   "description": "TypeScript interface for the CD48 Coincidence Counter using Web Serial API",
   "type": "module",
   "main": "./dist/cd48.umd.js",
@@ -29,7 +29,7 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/cd48.esm.js",
-      "require": "./dist/cd48.umd.js"
+      "default": "./dist/cd48.esm.js"
     }
   },
   "files": [
@@ -71,7 +71,7 @@
     "format:check": "biome check .",
     "docs": "typedoc",
     "docs:serve": "npm run docs && npx serve docs",
-    "prepublishOnly": "npm run build && npm run format:check && npm run test",
+    "prepublishOnly": "npm run build && npm run format:check && npm run test -- --run",
     "prepare": "husky",
     "pre-commit": "lint-staged",
     "commit": "cz"
@@ -116,7 +116,6 @@
     "@commitlint/config-conventional": "^21.3.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "@types/w3c-web-serial": "^1.0.9",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "commitizen": "^6.1.1",
@@ -146,5 +145,8 @@
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
     }
+  },
+  "dependencies": {
+    "@types/w3c-web-serial": "^1.0.9"
   }
 }
