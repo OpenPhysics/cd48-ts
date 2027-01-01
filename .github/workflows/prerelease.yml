@@ -149,7 +149,7 @@ jobs:
 
             ### Feedback
 
-            Please report any issues at https://github.com/OpenPhysics/tscd48-tmp/issues
+            Please report any issues at https://github.com/OpenPhysics/cd48-ts/issues
           draft: false
           prerelease: true
           files: |

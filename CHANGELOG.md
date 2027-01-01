@@ -139,4 +139,4 @@ const v: Voltage = createVoltage(2.5); // Throws if invalid
 - MIT License
 - README.md with comprehensive documentation
 
-[Unreleased]: https://github.com/OpenPhysics/tscd48-tmp/commits/main
+[Unreleased]: https://github.com/OpenPhysics/cd48-ts/commits/main

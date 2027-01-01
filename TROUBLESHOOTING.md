@@ -239,13 +239,13 @@ window.addEventListener('load', async () => {
 - [Web Serial API Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
 - [CD48 Hardware Manual](https://www.reddogphysics.com/products/cd48/CD48_manual.pdf)
 - [Error Handling Guide](./ERROR_HANDLING.md)
-- [API Reference](https://github.com/OpenPhysics/tscd48-tmp#-api-reference)
+- [API Reference](https://github.com/OpenPhysics/cd48-ts#-api-reference)
 
 ## Getting Help
 
 If you're still experiencing issues:
 
-1. Check the [Issues](https://github.com/OpenPhysics/tscd48-tmp/issues) page
+1. Check the [Issues](https://github.com/OpenPhysics/cd48-ts/issues) page
 2. Review the [examples](./examples) directory
 3. Enable debug logging to gather more information:
    ```javascript

@@ -1,12 +1,12 @@
 # tscd48 - TypeScript Interface for CD48 Coincidence Counter
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/OpenPhysics/tscd48-tmp/workflows/CI/badge.svg)](https://github.com/OpenPhysics/tscd48-tmp/actions)
+[![CI](https://github.com/OpenPhysics/cd48-ts/workflows/CI/badge.svg)](https://github.com/OpenPhysics/cd48-ts/actions)
 [![npm version](https://img.shields.io/npm/v/tscd48.svg)](https://www.npmjs.com/package/tscd48)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6.svg)](https://www.typescriptlang.org/)
 [![Chrome](https://img.shields.io/badge/Chrome-89+-green.svg)](https://www.google.com/chrome/)
 [![Edge](https://img.shields.io/badge/Edge-89+-blue.svg)](https://www.microsoft.com/edge)
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://openphysics.github.io/tscd48-tmp/)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://openphysics.github.io/cd48-ts/)
 
 A comprehensive browser-based TypeScript library and web interface for controlling the [Red Dog Physics CD48 Coincidence Counter](https://www.reddogphysics.com/cd48.html) using the Web Serial API.
 
@@ -26,7 +26,7 @@ A comprehensive browser-based TypeScript library and web interface for controlli
 
 ## 🚀 Live Demo
 
-**[https://openphysics.github.io/tscd48-tmp/](https://openphysics.github.io/tscd48-tmp/)**
+**[https://openphysics.github.io/cd48-ts/](https://openphysics.github.io/cd48-ts/)**
 
 Open the link above in Chrome or Edge, connect your CD48 via USB, and click "Connect".
 
@@ -145,7 +145,7 @@ Clone the repository and run `npm install && npm run build`; the bundles are wri
 
 ### Example Applications (11 Total)
 
-Browse all examples at **[https://openphysics.github.io/tscd48-tmp/examples/](https://openphysics.github.io/tscd48-tmp/examples/)**
+Browse all examples at **[https://openphysics.github.io/cd48-ts/examples/](https://openphysics.github.io/cd48-ts/examples/)**
 
 #### Basic Examples
 
@@ -439,8 +439,8 @@ See [tests/README.md](tests/README.md) for detailed testing documentation.
 ### Setup
 
 ```bash
-git clone https://github.com/OpenPhysics/tscd48-tmp.git
-cd tscd48-tmp
+git clone https://github.com/OpenPhysics/cd48-ts.git
+cd cd48-ts
 npm install
 ```
 
@@ -480,7 +480,7 @@ npm run commit       # Interactive commit (guided)
 ### Project Structure
 
 ```
-tscd48-tmp/
+cd48-ts/
 ├── src/                     # TypeScript source files
 │   ├── cd48.ts                 # Main library
 │   ├── analysis.ts             # Statistical analysis tools
@@ -606,8 +606,8 @@ This library interfaces with the CD48 Coincidence Counter designed and manufactu
 
 ## 🔗 Related Projects
 
-- [pycd48](https://github.com/OpenPhysics/pycd48) - Python interface for CD48
-- [jscd48-tmp](https://github.com/OpenPhysics/jscd48-tmp) - Archived JavaScript predecessor of this library
+- [pycd48](https://github.com/OpenPhysics/cd48-py) - Python interface for CD48
+- [cd48-js](https://github.com/OpenPhysics/cd48-js) - Archived JavaScript predecessor of this library
 - [Red Dog Physics CD48](https://www.reddogphysics.com/cd48.html) - Official hardware
 
 ---

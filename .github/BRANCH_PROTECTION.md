@@ -1,6 +1,6 @@
 # Branch Protection Rules
 
-This document outlines the recommended branch protection settings for the `tscd48-tmp` repository to ensure code quality and prevent accidental pushes to protected branches.
+This document outlines the recommended branch protection settings for the `cd48-ts` repository to ensure code quality and prevent accidental pushes to protected branches.
 
 ## Required Status Checks
 

@@ -78,7 +78,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OpenPhysics/tscd48-tmp.git"
+    "url": "git+https://github.com/OpenPhysics/cd48-ts.git"
   },
   "keywords": [
     "cd48",
@@ -104,9 +104,9 @@
   "author": "OpenPhysics Contributors",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/OpenPhysics/tscd48-tmp/issues"
+    "url": "https://github.com/OpenPhysics/cd48-ts/issues"
   },
-  "homepage": "https://github.com/OpenPhysics/tscd48-tmp#readme",
+  "homepage": "https://github.com/OpenPhysics/cd48-ts#readme",
   "publishConfig": {
     "access": "public"
   },
